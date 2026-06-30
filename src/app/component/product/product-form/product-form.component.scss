@@ -1,0 +1,7 @@
+form{
+
+    .ng-touched.ng-invalid,
+    .ng-dirty.ng-invalid{
+        border:2px solid red
+    }
+}

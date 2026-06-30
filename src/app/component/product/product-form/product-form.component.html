@@ -1,0 +1,46 @@
+<div class="card">
+    <div class="card-body">
+        <h2 >{{isInEditMode?'Update button':'Add button'}}</h2>
+        <form [formGroup]="productForm" (ngSubmit)="onAddProduct()">
+            <div class="form-group">
+                <label for="pname">Product Name*</label>
+                <input 
+                formControlName="pname"
+                type="text" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="pstatus">Product status*</label>
+                <select 
+                formControlName="pstatus"
+                type="text" class="form-control">
+                  <option value="Available">Available</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Shipped">Shipped</option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="canReturn">Product canReturn*</label>
+                <select 
+                formControlName="canReturn"
+                type="text" class="form-control">
+                    <option [ngValue]="0">No</option>
+                    <option [ngValue]="1">Yes</option>
+                </select>
+            </div>
+
+            <button 
+            *ngIf="!isInEditMode"
+            type="submit"
+            class="btn btn-primary">Add button</button>
+
+            <button 
+            (click)="Onupdate()"
+            *ngIf="isInEditMode"
+            type="button"
+            class="btn btn-primary">Update button</button>
+        </form>
+    </div>
+</div>

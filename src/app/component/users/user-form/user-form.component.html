@@ -1,0 +1,165 @@
+<mat-card class="mb-5">
+  <mat-card-content>
+    <h3 class="font-weight-bold">
+      {{IsInEditMode?'Update User':'Add user'}}
+    </h3>
+    <form [formGroup]="userForm" (ngSubmit)="onAddUser()">
+      <div class="form-group">
+        <label for="userName">User Name*</label>
+        <input formControlName="userName" type="text" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="userRole">User Role*</label>
+        <select formControlName="userRole" type="text" class="form-control" name="userRole">
+          <option value="Frontend Developer">Frontend Developer</option>
+          <option value="Full Stack Developer">Full Stack Developer</option>
+          <option value="Backend Developer">Backend Developer</option>
+
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="profileDescription">profile Description*</label>
+        <textarea rows="4" formControlName="profileDescription" class="form-control" id="profileDescription">
+
+            </textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="profileImage">Profile Image*</label>
+        <input formControlName="profileImage" type="text" class="form-control" id="profileImage">
+      </div>
+
+      <div class="form-group">
+        <label for="experience">experience*</label>
+        <select formControlName="experience" type="text" class="form-control" name="experience">
+          <option value="1 to 3 yr">1 to 3 yr</option>
+          <option value="3 to 5 yr">3 to 5 yr</option>
+          <option value="5 to 7 yr">5 to 7 yr</option>
+
+        </select>
+      </div>
+
+      <div formArrayName="skills">
+        <h4>Skills</h4>
+
+        <div class="row" *ngFor="let skill of skillsArr.controls; let i = index">
+
+          <div class="col-md-10">
+            <div class="form-group">
+            <input type="text" class="form-control" [formControlName]="i">
+            </div>
+          </div>
+
+          <div class="col-md-2">
+            <button 
+            (click)="Onremove(i)"
+            type="button" class="btn btn-danger btn-sm">
+              Remove
+            </button>
+          </div>
+
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <button
+            (click)="AddSkillControl()"
+            mat-raised-button color="primary" type="button">Add Skills</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="isActive">isActive*</label>
+        <select formControlName="isActive" type="text" class="form-control" name="isActive">
+          <option [ngValue]="true">Yes</option>
+          <option [ngValue]="false">No</option>
+
+        </select>
+      </div>
+
+      <div formGroupName="address">
+        <div class="row">
+          <div class="col-md-6">
+            <h4 class="font-weight-bold">Current Address</h4>
+            <div formGroupName="currentAddress">
+              <div class="form-group">
+                <label for="c-city">city</label>
+                <input formControlName="city" type="text" class="form-control" id="c-city">
+              </div>
+
+              <div class="form-group">
+                <label for="c-state">state</label>
+                <input formControlName="state" type="text" class="form-control" id="c-state">
+              </div>
+
+              <div class="form-group">
+                <label for="c-country">country</label>
+                <input formControlName="country" type="text" class="form-control" id="c-country">
+              </div>
+
+              <div class="form-group">
+                <label for="c-zipCode">zipCode</label>
+                <input formControlName="zipCode" type="text" class="form-control" id="c-zipCode">
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <h4 class="font-weight-bold">Permanent Address</h4>
+            <div formGroupName="permanentAddress">
+              <div class="form-group">
+                <label for="p-city">city</label>
+                <input formControlName="city" type="text" class="form-control" id="p-city">
+              </div>
+
+              <div class="form-group">
+                <label for="p-state">state</label>
+                <input formControlName="state" type="text" class="form-control" id="p-state">
+              </div>
+
+              <div class="form-group">
+                <label for="p-country">country</label>
+                <input formControlName="country" type="text" class="form-control" id="p-country">
+              </div>
+
+              <div class="form-group">
+                <label for="p-zipCode">zipCode</label>
+                <input formControlName="zipCode" type="text" class="form-control" id="p-zipCode">
+              </div>
+            </div>
+          </div>
+
+         
+        </div>
+
+
+      </div>
+
+
+      <div class="row">
+         <div class="col-md-12">
+            <div class="form-group">
+              <label for="isAddSame">
+                <input type="checkbox" formControlName="isAddSame" id="isAddSame">Current and Permanent Address are same
+              </label>
+
+            </div>
+          </div>
+      </div>
+
+      <button 
+      *ngIf="!IsInEditMode"
+      mat-raised-button color="primary">Add user</button>
+
+      <button
+      (click)="onUserUpdate()"
+      *ngIf="IsInEditMode"
+      type="button"
+       mat-raised-button color="primary">Update user</button>
+
+    </form>
+  </mat-card-content>
+</mat-card>

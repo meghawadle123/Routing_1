@@ -1,0 +1,80 @@
+<div class="row">
+    <div class="col-md-4">
+        <mat-card>
+            <img mat-card-image [src]="userDetails.profileImage" [alt]="userDetails.profileImage"
+                [title]="userDetails.profileImage">
+            <h6 class="font-weight-bold">
+                {{userDetails.userName}}
+                <small>({{userDetails.userRole}})</small>
+            </h6>
+            <p>
+                {{userDetails.profileDescription}}
+            </p>
+
+            <mat-card-actions class="d-flex justify-content-between">
+                <button 
+                [quseryParamsHandling="'perserve'"]
+                routerLink="edit"
+                mat-raised-button color="primary">Edit</button>
+                <button 
+                (click)="Onremove()"
+                mat-raised-button color="warn">Remove</button>
+
+            </mat-card-actions>
+        </mat-card>
+
+
+    </div>
+
+    <div class="col-md-8">
+        <mat-card class="mb-4">
+            <h5 class="font-weight-bold">
+                Basic Information
+            </h5>
+
+            <p class="m-0">
+                userId:{{userDetails.userId}}
+            </p>
+
+            <p class="m-0">
+                experienceYear:{{userDetails.experience}}
+            </p>
+
+            <p>
+                Status: <strong class="badge" [ngClass]="{
+                'badge-success':userDetails.isActive,
+                'badge-danger':!userDetails.isActive
+            }">
+                    {{userDetails.isActive}}
+                </strong>
+            </p>
+        </mat-card>
+
+        <mat-card class="mb-4">
+            <h5 class="font-weight-bold">Skills</h5>
+            <mat-chip-list>
+                <mat-chip *ngFor="let skill of userDetails.skills">{{skill}}</mat-chip>
+            </mat-chip-list>
+        </mat-card>
+
+        <mat-card class="mb-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="font-weight-bold">Current Address</h5>
+                    <p class="mb-2">{{userDetails.address.currentAddress.country}}</p>
+                    <p class="mb-2">{{userDetails.address.currentAddress.city}}</p>
+                    <p class="mb-2">{{userDetails.address.currentAddress.state}}</p>
+                    <p class="mb-2">{{userDetails.address.currentAddress.zipCode}}</p>
+
+                </div>
+                <div class="col-md-6">
+                    <h5 class="font-weight-bold">Permenant Address</h5>
+                    <p class="mb-2">{{userDetails.address.permanentAddress.country}}</p>
+                    <p class="mb-2">{{userDetails.address.permanentAddress.city}}</p>
+                    <p class="mb-2">{{userDetails.address.permanentAddress.state}}</p>
+                    <p class="mb-2">{{userDetails.address.permanentAddress.zipCode}}</p>
+                </div>
+            </div>
+        </mat-card>
+    </div>
+</div>
