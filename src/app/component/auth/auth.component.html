@@ -1,0 +1,57 @@
+<main class="main-auth">
+    <ng-container *ngIf="!alreadyHasAccount">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="font-weight-bold">SignUp</h2>
+                <form [formGroup]="signupForm" (ngSubmit)="onSignup()">
+                    <div class="form-group">
+                        <label for="email">Email*</label>
+                        <input formControlName="email" type="text" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">password*</label>
+                        <input formControlName="password" type="text" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userRole">userRole*</label>
+                        <select formControlName="email" type="text" class="form-control">
+
+                            <option value="buyer">buyer</option>
+                            <option value="admin">Admin</option>
+                            <option value="superAdmin">superAdmin</option>
+
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary">Sign up</button>
+                </form>
+                <a href="javascript:;" (click)="alreadyHasAccount=true">Already have account</a>
+            </div>
+        </div>
+    </ng-container>
+
+    <ng-container *ngIf="alreadyHasAccount">
+        <div class="card">
+            <div class="card-body">
+                <h3>Log In</h3>
+                  <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+                    <div class="form-group">
+                        <label for="email">Email*</label>
+                        <input formControlName="email" type="text" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">password*</label>
+                        <input formControlName="password" type="text" class="form-control">
+                    </div>
+
+                    <button class="btn btn-primary">login In</button>
+                </form>
+                <a href="javascript:;" (click)="alreadyHasAccount=false">Don't have account</a>
+            </div>
+        </div>
+    </ng-container>
+
+</main>

@@ -9,33 +9,38 @@ import { ProductFormComponent } from "./component/product/product-form/product-f
 import { UserFormComponent } from "./component/users/user-form/user-form.component";
 import { UserDetailsComponent } from "./component/users/user-details/user-details.component";
 import { PageNotFoundComponent } from "./component/page-not-found/page-not-found.component";
+import { AuthComponent } from "./component/auth/auth.component";
 
 const routes: Routes = [
-
+    {
+        path: '',
+        redirectTo: 'auth',
+        pathMatch: 'full'
+    },
+    {
+        path: 'auth',
+        component: AuthComponent
+    },
     {
         path: 'home',
         component: HomeComponent
     },
     {
-        path: '',
-        redirectTo: 'home',
-        pathMatch: 'full'
-    },
-    {
         path: 'users',
         component: UsersComponent,
-        children: [{
-            path: 'addUser',
-            component: UserFormComponent
-        },
-        {
-            path: ':userId',
-            component: UserDetailsComponent
-        },
-        {
-            path: ':userId/edit',
-            component: UserFormComponent
-        }]
+        children: [
+            {
+                path: 'addUser',
+                component: UserFormComponent
+            },
+            {
+                path: ':userId',
+                component: UserDetailsComponent
+            },
+            {
+                path: ':userId/edit',
+                component: UserFormComponent
+            }]
     },
 
     {

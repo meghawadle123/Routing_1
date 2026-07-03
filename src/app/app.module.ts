@@ -22,7 +22,8 @@ import { GetconfirmComponent } from './component/getconfirm/getconfirm.component
 import { UserFormComponent } from './component/users/user-form/user-form.component';
 import { UserDetailsComponent } from './component/users/user-details/user-details.component';
 import { PageNotFoundComponent } from './component/page-not-found/page-not-found.component';
-
+import { AuthComponent } from './component/auth/auth.component';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -37,7 +38,8 @@ import { PageNotFoundComponent } from './component/page-not-found/page-not-found
     GetconfirmComponent,
     UserFormComponent,
     UserDetailsComponent,
-    PageNotFoundComponent
+    PageNotFoundComponent,
+    AuthComponent
   ],
   imports: [
     BrowserModule,
@@ -48,7 +50,8 @@ import { PageNotFoundComponent } from './component/page-not-found/page-not-found
     MatCardModule,
     MatChipsModule,
     MatDialogModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]

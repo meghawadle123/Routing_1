@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "Routing_1": {
+    "routing-1": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -28,8 +28,8 @@
               "src/assets"
             ],
             "styles": [
-              "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "src/styles.scss"
             ],
             "scripts": []
@@ -71,10 +71,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "Routing_1:build:production"
+              "browserTarget": "routing-1:build:production"
             },
             "development": {
-              "browserTarget": "Routing_1:build:development"
+              "browserTarget": "routing-1:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -82,7 +82,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "Routing_1:build"
+            "browserTarget": "routing-1:build"
           }
         },
         "test": {
