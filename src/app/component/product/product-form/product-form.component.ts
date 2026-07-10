@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Observable } from 'rxjs';
+import { IcanDeative } from 'src/app/models/canDeative';
 import { Iproduct } from 'src/app/models/product';
 import { ProductService } from 'src/app/service/product.service';
 import { SnackbarService } from 'src/app/service/snackbar.service';
@@ -10,7 +12,7 @@ import { SnackbarService } from 'src/app/service/snackbar.service';
   templateUrl: './product-form.component.html',
   styleUrls: ['./product-form.component.scss']
 })
-export class ProductFormComponent implements OnInit {
+export class ProductFormComponent implements OnInit ,IcanDeative{
   isInEditMode:boolean=false;
 productForm!:FormGroup;
 productObj!:Iproduct;
@@ -84,5 +86,14 @@ productId!:string;
         }
       })
     }
+  }
+  
+  canDeactive(){
+    //form dirty and isinEditmode=true
+    if(this.productForm.dirty && this.isInEditMode){
+      let getconfirm=confirm(`Are you sure ,You want to desacrad the changes?`);
+      return getconfirm;
+    }
+    return true
   }
 }

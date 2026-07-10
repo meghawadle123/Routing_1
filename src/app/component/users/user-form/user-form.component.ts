@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { flatMap } from 'rxjs';
+import { IcanDeative } from 'src/app/models/canDeative';
 import { IUser } from 'src/app/models/user';
 import { SnackbarService } from 'src/app/service/snackbar.service';
 import { UserService } from 'src/app/service/user.service';
@@ -11,7 +12,7 @@ import { UserService } from 'src/app/service/user.service';
   templateUrl: './user-form.component.html',
   styleUrls: ['./user-form.component.scss']
 })
-export class UserFormComponent implements OnInit {
+export class UserFormComponent implements OnInit,IcanDeative {
   IsInEditMode:boolean=false;
 userDetails!:IUser
 userForm!:FormGroup;
@@ -170,5 +171,13 @@ UserID!:string;
 
   Onremove(id:number){
     this.skillsArr.removeAt(id);
+  }
+
+  canDeactive(){
+     if(this.userForm.dirty && this.IsInEditMode){
+      let getConfirmC=confirm(`Are You sure?You want to desacrd the changes!!!`);
+      return getConfirmC
+     }
+     return true;
   }
 }
