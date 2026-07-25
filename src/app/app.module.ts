@@ -23,7 +23,10 @@ import { UserFormComponent } from './component/users/user-form/user-form.compone
 import { UserDetailsComponent } from './component/users/user-details/user-details.component';
 import { PageNotFoundComponent } from './component/page-not-found/page-not-found.component';
 import { AuthComponent } from './component/auth/auth.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { SpinnerInterceptor } from './component/interceptor/spinner.interceptor';
+
 
 @NgModule({
   declarations: [
@@ -51,9 +54,14 @@ import { HttpClientModule } from '@angular/common/http';
     MatChipsModule,
     MatDialogModule,
     ReactiveFormsModule,
-    HttpClientModule
+    HttpClientModule,
+    MatProgressSpinnerModule
   ],
-  providers: [],
+  providers: [{
+    provide:HTTP_INTERCEPTORS,
+    useClass:SpinnerInterceptor,
+    multi:true
+  }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

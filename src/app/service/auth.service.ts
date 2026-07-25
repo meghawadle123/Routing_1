@@ -24,7 +24,7 @@ AUTH_BASE_URL=`https://auth-git-main-iamrkjs-projects.vercel.app`
     localStorage.removeItem('userRole');
 
     return of({
-      msg:'logOut successfully!!!',
+      msg:'logOut successfully!!!'
     })
   }
 
